@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PersonalMoney - Gestão de Alunos e Pagamentos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p:first-child {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .user-info p:last-child {
+            font-weight: 600;
+        }
+
+        button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        button.secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        button.secondary:hover {
+            background: #d1d5db;
+        }
+
+        button.logout {
+            background: transparent;
+            padding: 0.5rem;
+        }
+
+        button.logout:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Containers */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            border-top: 4px solid #10b981;
+        }
+
+        .login-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .login-logo {
+            width: 48px;
+            height: 48px;
+            background: #dcfce7;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .login-header h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        input[type="password"] {
+            font-family: Arial, sans-serif;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 39px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 0;
+        }
+
+        .demo-info {
+            font-size: 0.875rem;
+            color: #6b7280;
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-info strong {
+            color: #111827;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .login-footer button {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-link {
+            color: #10b981;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            padding: 2rem 0;
+        }
+
+        .alert {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid;
+        }
+
+        .alert.success {
+            background: #dcfce7;
+            border-color: #10b981;
+            color: #15803d;
+        }
+
+        .alert.warning {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #111827;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid.cols-4 {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            border-top: 4px solid;
+        }
+
+        .card.green {
+            border-top-color: #10b981;
+        }
+
+        .card.blue {
+            border-top-color: #3b82f6;
+        }
+
+        .card.purple {
+            border-top-color: #a855f7;
+        }
+
+        .card.red {
+            border-top-color: #ef4444;
+        }
+
+        .card-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card.blue .card-value { color: #3b82f6; }
+        .card.purple .card-value { color: #a855f7; }
+        .card.red .card-value { color: #ef4444; }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Student List */
+        .student-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .student-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .student-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .student-info p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .student-actions button {
+            padding: 0.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            color: #374151;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+        }
+
+        .student-actions button:hover {
+            background: #e5e7eb;
+        }
+
+        .student-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge.active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge.inactive {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Upgrade Section */
+        .upgrade-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #10b981;
+        }
+
+        .upgrade-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .upgrade-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .benefit-item .check {
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .upgrade-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .upgrade-price {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+
+        .upgrade-box button {
+            width: 100%;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-footer button {
+            flex: 1;
+        }
+
+        /* Payment Info */
+        .payment-box {
+            background: #f0fdf4;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .payment-box p {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        /* PIX Info */
+        .pix-section {
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #f59e0b;
+            margin: 1.5rem 0;
+        }
+
+        .pix-code {
+            background: white;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.75rem;
+            gap: 1rem;
+            font-family: monospace;
+            font-size: 0.75rem;
+            overflow: hidden;
+        }
+
+        .pix-code code {
+            flex: 1;
+            overflow-x: auto;
+            color: #6b7280;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #6b7280;
+            padding: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .copy-btn:hover {
+            color: #10b981;
+        }
+
+        .copied-msg {
+            color: #10b981;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+
+            .grid.cols-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .upgrade-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .login-card {
+                padding: 1.5rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-header button {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+
+            .pix-code {
+                flex-direction: column;
+            }
+
+            .student-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .student-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.25rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .grid.cols-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .card-value {
+                font-size: 1.875rem;
+            }
+
+            button {
+                padding: 0.625rem 1rem;
+                font-size: 0.875rem;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+            }
+
+            .modal-footer button {
+                width: 100%;
+            }
+
+            .login-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .user-info {
+                text-align: left;
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Status Messages */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #6b7280;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Utility */
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-gray-600 { color: #6b7280; }
+        .font-bold { font-weight: 700; }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">📈</div>
+                <h1 style="margin: 0; font-size: 1.5rem;">PersonalMoney</h1>
+            </div>
+
+            <div id="loginForm">
+                <h2 style="font-size: 1.5rem; text-align: center; margin-bottom: 2rem;">Login</h2>
+
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="seu@email.com">
+                </div>
+
+                <div class="form-group password-toggle">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="••••••">
+                    <button class="toggle-btn" onclick="togglePassword()">👁️</button>
+                </div>
+
+                <div class="demo-info">
+                    <strong>Demo:</strong><br>
+                    Admin: admin@personalmoney.com / 123456<br>
+                    Personal: joao@email.com / 123456
+                </div>
+
+                <div class="login-footer">
+                    <button onclick="handleLogin()" style="width: 100%;">Entrar</button>
+                    <button class="toggle-link" onclick="showSignup()">Criar nova conta</button>
+                </div>
+            </div>
+
+            <div id="signupForm" class="hidden">
+                <h2 style="font-size: 1.5rem; text-align: center; margin-bottom: 2rem;">Cadastro</h2>
+
+                <div class="form-group">
+                    <label for="signupName">Nome</label>
+                    <input type="text" id="signupName" placeholder="Seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="seu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Senha</label>
+                    <input type="password" id="signupPassword" placeholder="••••••">
+                </div>
+
+                <div class="form-group">
+                    <label for="signupRole">Tipo</label>
+                    <select id="signupRole">
+                        <option value="personal">Personal Trainer</option>
+                        <option value="aluno">Aluno</option>
+                    </select>
+                </div>
+
+                <div class="login-footer">
+                    <button onclick="handleSignup()" style="width: 100%;">Cadastrar</button>
+                    <button class="toggle-link" onclick="showLogin()">Voltar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-icon">📈</div>
+                    <h1>PersonalMoney</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <p>Bem-vindo,</p>
+                        <p id="userName">Usuário</p>
+                    </div>
+                    <button class="logout" onclick="handleLogout()">🚪</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Alerts -->
+            <div id="alertsContainer"></div>
+
+            <!-- Personal Trainer Dashboard -->
+            <div id="personalDashboard" class="hidden">
+                <!-- Metrics Cards -->
+                <div class="grid cols-4">
+                    <div class="card green">
+                        <div class="card-label">Score</div>
+                        <div class="card-value">
+                            <span id="scoreValue">150</span>
+                            ⚡
+                        </div>
+                    </div>
+                    <div class="card blue">
+                        <div class="card-label">Nível</div>
+                        <div class="card-value">
+                            <span id="nivelValue">2</span>
+                            📈
+                        </div>
+                    </div>
+                    <div class="card purple">
+                        <div class="card-label">Alunos Ativos</div>
+                        <div class="card-value">
+                            <span id="alunosValue">2</span>
+                            👥
+                        </div>
+                    </div>
+                    <div class="card red">
+                        <div class="card-label">Receita Mês</div>
+                        <div class="card-value" style="flex-direction: column; align-items: flex-start;">
+                            <span id="receitaValue">R$ 0</span>
+                            💰
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upgrade Section -->
+                <div id="upgradeSection" class="upgrade-section">
+                    <h2 style="margin: 0 0 1rem 0;">Aumente seus ganhos</h2>
+                    <div class="upgrade-grid">
+                        <div class="upgrade-benefits">
+                            <p style="margin: 0; margin-bottom: 1rem;">Com nosso plano pago você tem:</p>
+                            <div class="benefit-item">
+                                <span class="check">✓</span>
+                                <span>Alunos ilimitados</span>
+                            </div>
+                            <div class="benefit-item">
+                                <span class="check">✓</span>
+                                <span>Automação completa</span>
+                            </div>
+                            <div class="benefit-item">
+                                <span class="check">✓</span>
+                                <span>Relatórios avançados</span>
+                            </div>
+                        </div>
+                        <div class="upgrade-box">
+                            <div>
+                                <div class="upgrade-price">R$ 28,99/mês</div>
+                            </div>
+                            <button onclick="openPaymentModal()">Fazer Upgrade Agora</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2 style="margin: 0;">Meus Alunos</h2>
+                        <button onclick="openAddStudentModal()">➕ Adicionar Aluno</button>
+                    </div>
+                    <div id="studentsList"></div>
+                </div>
+            </div>
+
+            <!-- Student Dashboard -->
+            <div id="studentDashboard" class="hidden">
+                <h2>Suas Mensalidades</h2>
+
+                <div class="grid cols-2">
+                    <div class="card green">
+                        <div class="card-label">Seu Personal</div>
+                        <div class="card-value" style="font-size: 1.5rem;">
+                            <span id="studentPersonal">João Personal</span>
+                        </div>
+                    </div>
+                    <div class="card blue">
+                        <div class="card-label">Situação</div>
+                        <div class="card-value" style="font-size: 1.5rem;">
+                            <span id="studentStatus">Em Dia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Plano Contratado</h3>
+                    <div class="payment-box" style="background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%); border-left: 4px solid #10b981;">
+                        <p style="margin: 0 0 0.5rem 0;">Plano</p>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #111827; margin-bottom: 1rem;" id="studentPlan">Plano Gold</div>
+                        <div class="upgrade-price" style="margin: 0;">
+                            R$ <span id="studentPrice">150</span>/mês
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">PIX do seu Personal</h3>
+                    <div class="pix-section">
+                        <p style="margin: 0; margin-bottom: 1rem;">Copie e cole o PIX abaixo para realizar seu pagamento:</p>
+                        <div class="pix-code">
+                            <code>00020126580014br.gov.bcb.pix0136admin@personalmoney.com520400005303986540510.005802BR5913SUPER ADMIN6009SAO PAULO62410503***63047DEB</code>
+                            <button class="copy-btn" onclick="copyStudentPix()">📋</button>
+                        </div>
+                        <div id="copiedMsg" class="hidden copied-msg">✓ Copiado!</div>
+                    </div>
+
+                    <button onclick="registerStudentPayment()" style="width: 100%; margin-top: 2rem;">Já realizei o pagamento</button>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="hidden">
+                <h2>Dashboard Administrativo</h2>
+
+                <div class="grid cols-4">
+                    <div class="card green">
+                        <div class="card-label">Personals Ativos</div>
+                        <div class="card-value">
+                            <span id="adminPersonals">1</span>
+                            👤
+                        </div>
+                    </div>
+                    <div class="card blue">
+                        <div class="card-label">Total de Alunos</div>
+                        <div class="card-value">
+                            <span id="adminStudents">2</span>
+                            👥
+                        </div>
+                    </div>
+                    <div class="card purple">
+                        <div class="card-label">Pagamentos Pendentes</div>
+                        <div class="card-value">
+                            <span id="adminPending">0</span>
+                            ⏳
+                        </div>
+                    </div>
+                    <div class="card red">
+                        <div class="card-label">Receita Confirmada</div>
+                        <div class="card-value" style="flex-direction: column; align-items: flex-start;">
+                            <span id="adminRevenue">R$ 0</span>
+                            💰
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personals List -->
+                <div class="section">
+                    <h3>Personals Cadastrados</h3>
+                    <div id="adminPersonalsList"></div>
+                </div>
+
+                <!-- Pending Payments -->
+                <div class="section">
+                    <h3>Pagamentos Pendentes</h3>
+                    <div id="adminPaymentsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-header">Adicionar Novo Aluno</h2>
+
+            <div class="form-group">
+                <label for="studentNameInput">Nome</label>
+                <input type="text" id="studentNameInput" placeholder="Nome do aluno">
+            </div>
+
+            <div class="form-group">
+                <label for="studentPhoneInput">Telefone</label>
+                <input type="tel" id="studentPhoneInput" placeholder="11999999999">
+            </div>
+
+            <div class="form-group">
+                <label for="studentPlanInput">Plano</label>
+                <select id="studentPlanInput">
+                    <option>Plano Silver - R$ 100</option>
+                    <option>Plano Gold - R$ 150</option>
+                    <option>Plano Platinum - R$ 200</option>
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="addStudent()" style="background: #10b981;">Adicionar</button>
+                <button class="secondary" onclick="closeAddStudentModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-header">Upgrade de Plano</h2>
+
+            <div class="payment-box">
+                <p>Valor da assinatura mensal</p>
+                <div class="upgrade-price" style="margin: 0;">R$ 28,99</div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <p style="font-weight: 600; margin-bottom: 0.75rem;">Chave PIX (Admin):</p>
+                <div class="pix-code">
+                    <code>admin@personalmoney.com</code>
+                    <button class="copy-btn" onclick="copyPix()">📋</button>
+                </div>
+                <div id="copiedMsgPayment" class="hidden copied-msg">✓ Copiado!</div>
+            </div>
+
+            <p style="font-size: 0.875rem; color: #6b7280; margin-bottom: 1.5rem;">
+                Copie a chave PIX acima, abra seu app de banco e realize o pagamento. Depois clique em "Já paguei".
+            </p>
+
+            <div class="modal-footer">
+                <button onclick="confirmPayment()" style="background: #10b981;">Já paguei</button>
+                <button class="secondary" onclick="closePaymentModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Payment Modal -->
+    <div id="studentPaymentModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-header">Registrar Pagamento</h2>
+
+            <p style="color: #6b7280; margin-bottom: 1rem;">
+                Aluno: <strong id="paymentStudentName">-</strong>
+            </p>
+
+            <div class="payment-box">
+                <p>Valor esperado</p>
+                <div class="upgrade-price" style="margin: 0;">R$ <span id="paymentStudentValue">0</span></div>
+            </div>
+
+            <p style="font-size: 0.875rem; color: #6b7280; margin-bottom: 1.5rem;">
+                O aluno deve copiar e colar o PIX abaixo para realizar o pagamento.
+            </p>
+
+            <div class="modal-footer">
+                <button onclick="confirmStudentPayment()" style="background: #3b82f6;">Já recebi o pagamento</button>
+                <button class="secondary" onclick="closeStudentPaymentModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Management
+        const INITIAL_STATE = {
+            users: [
+                { id: 'admin', name: 'Super Admin', email: 'admin@personalmoney.com', password: '123456', role: 'super_admin' },
+                { id: 'p001', name: 'João Personal', email: 'joao@email.com', password: '123456', role: 'personal', plan: 'free', alunos: 2, score: 150, nivel: 2, subscriptionExpires: new Date(Date.now() + 30*24*60*60*1000) }
+            ],
+            alunos: [
+                { id: 'a001', personalId: 'p001', nome: 'Pedro Silva', telefone: '11999999999', plano: 'Plano Gold', mensalidade: 150, status: 'ativo', ultimoPagamento: new Date() },
+                { id: 'a002', personalId: 'p001', nome: 'Ana Costa', telefone: '11988888888', plano: 'Plano Silver', mensalidade: 100, status: 'ativo', ultimoPagamento: new Date(Date.now() - 5*24*60*60*1000) }
+            ],
+            pagamentos: [],
+            transacoes: []
+        };
+
+        let currentUser = null;
+        let appData = { ...INITIAL_STATE };
+        let selectedStudent = null;
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('personalmoney_data');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('personalmoney_data', JSON.stringify(appData));
+        }
+
+        // Initialize
+        loadData();
+
+        // Authentication
+        function togglePassword() {
+            const input = document.getElementById('loginPassword');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function showSignup() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = appData.users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                showDashboard();
+            } else {
+                alert('Usuário ou senha inválidos');
+            }
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const role = document.getElementById('signupRole').value;
+
+            if (!name || !email || !password) {
+                alert('Preencha todos os campos');
+                return;
+            }
+
+            const newUser = {
+                id: `${role === 'personal' ? 'p' : 'a'}${appData.users.length + 1}`,
+                name,
+                email,
+                password,
+                role,
+                plan: 'free',
+                alunos: 0,
+                score: 0,
+                nivel: 1,
+                subscriptionExpires: new Date(Date.now() + 30*24*60*60*1000)
+            };
+
+            appData.users.push(newUser);
+            saveData();
+            alert('Cadastro realizado com sucesso!');
+            showLogin();
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('dashboardScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+            document.getElementById('userName').textContent = currentUser.name;
+
+            // Hide all dashboards
+            document.getElementById('personalDashboard').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+
+            // Show appropriate dashboard
+            if (currentUser.role === 'personal') {
+                showPersonalDashboard();
+            } else if (currentUser.role === 'aluno') {
+                showStudentDashboard();
+            } else if (currentUser.role === 'super_admin') {
+                showAdminDashboard();
+            }
+        }
+
+        // Personal Dashboard
+        function showPersonalDashboard() {
+            document.getElementById('personalDashboard').classList.remove('hidden');
+            updatePersonalMetrics();
+            updateStudentsList();
+            updateAlerts();
+        }
+
+        function updatePersonalMetrics() {
+            const personal = appData.users.find(u => u.id === currentUser.id);
+            if (!personal) return;
+
+            document.getElementById('scoreValue').textContent = personal.score;
+            document.getElementById('nivelValue').textContent = personal.nivel;
+            
+            const myStudents = appData.alunos.filter(a => a.personalId === currentUser.id);
+            document.getElementById('alunosValue').textContent = myStudents.filter(a => a.status === 'ativo').length + '/' + (personal.plan === 'free' ? '5' : '∞');
+            
+            const receita = myStudents.reduce((a, b) => a + (b.status === 'ativo' ? b.mensalidade : 0), 0);
+            document.getElementById('receitaValue').textContent = 'R$ ' + receita.toFixed(2);
+
+            // Show/hide upgrade section
+            const upgradeSection = document.getElementById('upgradeSection');
+            if (personal.plan === 'free') {
+                upgradeSection.classList.remove('hidden');
+            } else {
+                upgradeSection.classList.add('hidden');
+            }
+        }
+
+        function updateStudentsList() {
+            const myStudents = appData.alunos.filter(a => a.personalId === currentUser.id);
+            const container = document.getElementById('studentsList');
+
+            if (myStudents.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Nenhum aluno cadastrado ainda. Comece adicionando seu primeiro aluno!</p></div>';
+                return;
+            }
+
+            container.innerHTML = myStudents.map(student => `
+                <div class="student-item">
+                    <div class="student-header">
+                        <div class="student-info">
+                            <h4>${student.nome}</h4>
+                            <p>${student.telefone} | ${student.plano}</p>
+                            <div class="student-meta">
+                                <span class="badge ${student.status === 'ativo' ? 'active' : 'inactive'}">
+                                    ${student.status === 'ativo' ? '✓ Ativo' : '✗ Inadimplente'}
+                                </span>
+                                <span style="color: #6b7280; font-size: 0.875rem;">R$ ${student.mensalidade.toFixed(2)}/mês</span>
+                            </div>
+                        </div>
+                        <div class="student-actions">
+                            <button onclick="openStudentPaymentModal('${student.id}')" style="background: #dbeafe; color: #3b82f6;">💳</button>
+                            <button onclick="deleteStudent('${student.id}')" style="background: #fee2e2; color: #ef4444;">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateAlerts() {
+            const container = document.getElementById('alertsContainer');
+            const personal = appData.users.find(u => u.id === currentUser.id);
+            const myStudents = appData.alunos.filter(a => a.personalId === currentUser.id);
+
+            let alerts = '';
+
+            if (personal.plan !== 'free' && personal.subscriptionExpires > new Date()) {
+                const daysLeft = Math.ceil((personal.subscriptionExpires - new Date()) / (1000 * 60 * 60 * 24));
+                alerts += `<div class="alert success">✓ Plano Ativo - Vence em ${daysLeft} dias</div>`;
+            }
+
+            if (personal.plan === 'free' && myStudents.length >= 5) {
+                alerts += `<div class="alert warning">⚠ Limite Atingido - Você atingiu o limite de 5 alunos. Faça upgrade!</div>`;
+            }
+
+            container.innerHTML = alerts;
+        }
+
+        function openAddStudentModal() {
+            const personal = appData.users.find(u => u.id === currentUser.id);
+            if (personal.plan === 'free') {
+                const myStudents = appData.alunos.filter(a => a.personalId === currentUser.id);
+                if (myStudents.length >= 5) {
+                    alert('Limite de 5 alunos no plano gratuito atingido. Faça upgrade!');
+                    return;
+                }
+            }
+            document.getElementById('addStudentModal').classList.remove('hidden');
+        }
+
+        function closeAddStudentModal() {
+            document.getElementById('addStudentModal').classList.add('hidden');
+            document.getElementById('studentNameInput').value = '';
+            document.getElementById('studentPhoneInput').value = '';
+        }
+
+        function addStudent() {
+            const nome = document.getElementById('studentNameInput').value;
+            const telefone = document.getElementById('studentPhoneInput').value;
+            const planoSelect = document.getElementById('studentPlanInput');
+            const plano = planoSelect.value;
+
+            if (!nome || !telefone) {
+                alert('Preencha todos os campos');
+                return;
+            }
+
+            const newStudent = {
+                id: `a${Date.now()}`,
+                personalId: currentUser.id,
+                nome,
+                telefone,
+                plano,
+                mensalidade: plano.includes('Silver') ? 100 : plano.includes('Gold') ? 150 : 200,
+                status: 'ativo',
+                ultimoPagamento: new Date()
+            };
+
+            appData.alunos.push(newStudent);
+            
+            const personal = appData.users.find(u => u.id === currentUser.id);
+            personal.alunos++;
+            personal.score += 10;
+            if (personal.score >= 100 * personal.nivel) {
+                personal.nivel++;
+            }
+
+            currentUser = personal;
+            saveData();
+
+            closeAddStudentModal();
+            updatePersonalMetrics();
+            updateStudentsList();
+        }
+
+        function deleteStudent(studentId) {
+            if (confirm('Tem certeza que deseja remover este aluno?')) {
+                appData.alunos = appData.alunos.filter(a => a.id !== studentId);
+                const personal = appData.users.find(u => u.id === currentUser.id);
+                personal.alunos = Math.max(0, personal.alunos - 1);
+                currentUser = personal;
+                saveData();
+                updatePersonalMetrics();
+                updateStudentsList();
+            }
+        }
+
+        function openStudentPaymentModal(studentId) {
+            selectedStudent = appData.alunos.find(a => a.id === studentId);
+            if (!selectedStudent) return;
+
+            document.getElementById('paymentStudentName').textContent = selectedStudent.nome;
+            document.getElementById('paymentStudentValue').textContent = selectedStudent.mensalidade;
+            document.getElementById('studentPaymentModal').classList.remove('hidden');
+        }
+
+        function closeStudentPaymentModal() {
+            document.getElementById('studentPaymentModal').classList.add('hidden');
+            selectedStudent = null;
+        }
+
+        function confirmStudentPayment() {
+            if (!selectedStudent) return;
+
+            const payment = {
+                id: `pay${Date.now()}`,
+                alunoId: selectedStudent.id,
+                personalId: currentUser.id,
+                valor: selectedStudent.mensalidade,
+                status: 'pendente_validacao',
+                dataPagamento: new Date()
+            };
+
+            appData.pagamentos.push(payment);
+
+            const personal = appData.users.find(u => u.id === currentUser.id);
+            personal.score += 20;
+            if (personal.score >= 100 * personal.nivel) {
+                personal.nivel++;
+            }
+
+            currentUser = personal;
+            saveData();
+
+            closeStudentPaymentModal();
+            alert('Pagamento registrado! Aguardando aprovação do admin.');
+            updatePersonalMetrics();
+        }
+
+        function openPaymentModal() {
+            document.getElementById('paymentModal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        function copyPix() {
+            navigator.clipboard.writeText('admin@personalmoney.com');
+            document.getElementById('copiedMsgPayment').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('copiedMsgPayment').classList.add('hidden');
+            }, 2000);
+        }
+
+        function confirmPayment() {
+            const personal = appData.users.find(u => u.id === currentUser.id);
+            personal.plan = 'paid';
+            personal.subscriptionExpires = new Date(Date.now() + 30*24*60*60*1000);
+            currentUser = personal;
+            saveData();
+            closePaymentModal();
+            alert('Pagamento confirmado! Seu plano está ativo.');
+            updatePersonalMetrics();
+            updateAlerts();
+        }
+
+        // Student Dashboard
+        function showStudentDashboard() {
+            document.getElementById('studentDashboard').classList.remove('hidden');
+            const student = appData.alunos.find(a => a.id === currentUser.id);
+            
+            if (!student) {
+                document.getElementById('studentDashboard').innerHTML = '<p>Erro ao carregar dados do aluno.</p>';
+                return;
+            }
+
+            const personal = appData.users.find(u => u.id === student.personalId);
+            document.getElementById('studentPersonal').textContent = personal?.name || 'Não atribuído';
+            document.getElementById('studentStatus').textContent = student.status === 'ativo' ? '✓ Em Dia' : '✗ Pendente';
+            document.getElementById('studentPlan').textContent = student.plano;
+            document.getElementById('studentPrice').textContent = student.mensalidade;
+        }
+
+        function copyStudentPix() {
+            navigator.clipboard.writeText('00020126580014br.gov.bcb.pix0136admin@personalmoney.com520400005303986540510.005802BR5913SUPER ADMIN6009SAO PAULO62410503***63047DEB');
+            document.getElementById('copiedMsg').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('copiedMsg').classList.add('hidden');
+            }, 2000);
+        }
+
+        function registerStudentPayment() {
+            const student = appData.alunos.find(a => a.id === currentUser.id);
+            if (!student) return;
+
+            const payment = {
+                id: `t${Date.now()}`,
+                alunoId: currentUser.id,
+                valor: student.mensalidade,
+                status: 'pendente_validacao',
+                dataPagamento: new Date(),
+                tipo: 'pagamento_aluno'
+            };
+
+            appData.transacoes.push(payment);
+            saveData();
+            alert('Pagamento registrado! Seu personal confirmará em breve.');
+        }
+
+        // Admin Dashboard
+        function showAdminDashboard() {
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            updateAdminMetrics();
+            updateAdminPersonalsList();
+            updateAdminPaymentsList();
+        }
+
+        function updateAdminMetrics() {
+            const personals = appData.users.filter(u => u.role === 'personal');
+            const students = appData.alunos;
+            const pendingPayments = appData.pagamentos.filter(p => p.status === 'pendente_validacao');
+            const confirmedRevenue = appData.pagamentos.filter(p => p.status === 'confirmado').reduce((a, b) => a + b.valor, 0);
+
+            document.getElementById('adminPersonals').textContent = personals.length;
+            document.getElementById('adminStudents').textContent = students.length;
+            document.getElementById('adminPending').textContent = pendingPayments.length;
+            document.getElementById('adminRevenue').textContent = 'R$ ' + confirmedRevenue.toFixed(2);
+        }
+
+        function updateAdminPersonalsList() {
+            const personals = appData.users.filter(u => u.role === 'personal');
+            const container = document.getElementById('adminPersonalsList');
+
+            if (personals.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Nenhum personal cadastrado</p></div>';
+                return;
+            }
+
+            container.innerHTML = personals.map(personal => `
+                <div class="student-item">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 1rem; align-items: center;">
+                        <div>
+                            <h4 style="margin: 0; margin-bottom: 0.25rem;">${personal.name}</h4>
+                            <p style="margin: 0; font-size: 0.875rem; color: #6b7280;">${personal.email}</p>
+                        </div>
+                        <div>
+                            <p style="margin: 0; font-size: 0.75rem; color: #6b7280;">Alunos</p>
+                            <p style="margin: 0; font-weight: bold;">${personal.alunos}</p>
+                        </div>
+                        <div>
+                            <p style="margin: 0; font-size: 0.75rem; color: #6b7280;">Score</p>
+                            <p style="margin: 0; font-weight: bold; color: #10b981;">${personal.score}</p>
+                        </div>
+                        <div>
+                            <p style="margin: 0; font-size: 0.75rem; color: #6b7280;">Plano</p>
+                            <span class="badge ${personal.plan === 'paid' ? 'active' : 'inactive'}" style="margin: 0;">
+                                ${personal.plan === 'paid' ? 'Premium' : 'Gratuito'}
+                            </span>
+                        </div>
+                        <button style="background: #3b82f6;">Detalhes</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateAdminPaymentsList() {
+            const pending = appData.pagamentos.filter(p => p.status === 'pendente_validacao');
+            const container = document.getElementById('adminPaymentsList');
+
+            if (pending.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>Nenhum pagamento pendente</p></div>';
+                return;
+            }
+
+            container.innerHTML = pending.map(payment => {
+                const personal = appData.users.find(u => u.id === payment.personalId);
+                return `
+                    <div class="student-item" style="background: #fffbeb; border-left: 4px solid #f59e0b;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h4 style="margin: 0; margin-bottom: 0.25rem;">${personal?.name}</h4>
+                                <p style="margin: 0; font-size: 0.875rem; color: #6b7280;">R$ ${payment.valor.toFixed(2)} em ${new Date(payment.dataPagamento).toLocaleDateString()}</p>
+                            </div>
+                            <button onclick="approvePayment('${payment.id}')" style="background: #10b981;">Aprovar</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function approvePayment(paymentId) {
+            const payment = appData.pagamentos.find(p => p.id === paymentId);
+            if (payment) {
+                payment.status = 'confirmado';
+                saveData();
+                alert('Pagamento confirmado!');
+                updateAdminMetrics();
+                updateAdminPaymentsList();
+            }
+        }
+    </script>
+</body>
+</html>
